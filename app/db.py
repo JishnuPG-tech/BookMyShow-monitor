@@ -68,6 +68,15 @@ with _lock:
     cols = {r[1] for r in _conn.execute("PRAGMA table_info(watches)")}
     if "next_check" not in cols:  # databases created before randomized scheduling
         _conn.execute("ALTER TABLE watches ADD COLUMN next_check TEXT")
+    for _k, _env in (
+        ("telegram_bot_token", "TELEGRAM_BOT_TOKEN"),
+        ("telegram_chat_id", "TELEGRAM_CHAT_ID"),
+        ("ntfy_topic", "NTFY_TOPIC"),
+        ("default_city", "BMS_CITY"),
+    ):
+        _val = os.environ.get(_env, "").strip()
+        if _val:
+            _conn.execute("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)", (_k, _val))
     _conn.commit()
 
 
