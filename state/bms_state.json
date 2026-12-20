@@ -1,12 +1,12 @@
 {
  "city": "palakkad",
- "detail": "Not open for booking yet",
+ "detail": "Cloudflare challenge: browser fetch HTTP 403 on 'Attention Required! | Cloudflare' (from GitHub's servers)",
  "event_code": "ET00439706",
  "movie": "Avengers Doomsday",
  "state": {
   "dates": {},
   "shows": {}
  },
- "status": "not_open",
+ "status": "blocked",
  "theatre": "dreamvue kadambazhipuram"
 }
